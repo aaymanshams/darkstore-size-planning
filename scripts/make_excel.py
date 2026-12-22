@@ -64,6 +64,8 @@ def assumptions(ws, cfg):
         ws[c].fill = INPUT
     for c in ("D14", "D15", "F15"):
         ws[c].number_format = "0%"
+    for c in ("C14", "C15"):
+        ws[c].alignment = Alignment(horizontal="left", indent=1)
     header(ws, 17, ["Simulation setting", "Value", "Note"])
     notes = [
         ("Data", "synthetic", "No real company or customer data. See ASSUMPTIONS.md"),
@@ -79,9 +81,9 @@ def assumptions(ws, cfg):
         for c, v in enumerate(row, 1):
             ws.cell(r, c, v)
         ws.cell(r, 2).alignment = Alignment(horizontal="right")
-        ws.cell(r, 3).alignment = Alignment(indent=1)
+        ws.cell(r, 3).alignment = Alignment(horizontal="left", indent=1)
     for r in range(5, 16):
-        ws.cell(r, 5).alignment = Alignment(indent=1)
+        ws.cell(r, 5).alignment = Alignment(horizontal="left", indent=1)
 
 
 def abc_sheet(ws, styles, plan_last):
@@ -158,7 +160,7 @@ def plan_sheet(ws, styles, sku, abc_last):
         ]
         for c, v in enumerate(row, 1):
             ws.cell(r, c, v)
-        for c, f in {7: "0.00", 8: "0.00", 9: "0.0", 10: "0.0", 11: "0.00", 12: "0.0", 20: "0.0", 22: "#,##0", 23: "#,##0"}.items():
+        for c, f in {7: "0.00", 8: "0.00", 9: "0.0", 10: "0.0", 11: "0.00", 12: "0.0", 20: '[>999]">999";0.0', 22: "#,##0", 23: "#,##0"}.items():
             ws.cell(r, c).number_format = f
         for c in range(5, 24):
             ws.cell(r, c).alignment = Alignment(horizontal="center")
@@ -185,7 +187,7 @@ def size_sheet(ws, styles, mix, gaps, broken):
     ws.cell(end + 1, 1, "Change is in percentage points.").font = Font(italic=True, color="666666")
 
     r0 = end + 4
-    ws.cell(r0 - 1, 1, "Styles losing most to broken size runs, last 26 weeks (estimated from sales and stock)").font = BOLD
+    ws.cell(r0 - 1, 1, "Styles losing most to sold-out sizes, last 26 weeks (estimated). Broken days: one size out while another has 28+ days of stock").font = BOLD
     header(ws, r0, ["Style", "Class", "Broken days", "Worst size", "Days out, worst size", "Est. units lost", "Est. sales lost (Rs)", "Excess units held", "Excess at cost (Rs)"], height=46)
     g = gaps.groupby("style", sort=False)
     top = pd.DataFrame({"lost": g.est_lost_units.sum(), "rs": g.est_lost_rs.sum(), "ex": g.excess_units.sum(), "exrs": g.excess_rs.sum()})

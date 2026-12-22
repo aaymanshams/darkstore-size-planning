@@ -102,13 +102,13 @@ def before_after():
 def stock_vs_fill():
     d = pd.read_csv(RESULTS / "policy.csv").set_index("case")
     labels = {
-        "Current": ("Current (14 days)", (8, -4), "left"),
+        "Current": ("Current (14 days)", (8, -9), "left"),
         "Current, 10 days of cover": ("Current rule at its best (10 days)", (-8, 6), "right"),
         "Size-level reorder points only": ("Reorder points by size", (-8, -4), "right"),
         "Current, 10 days, topped up daily": ("Current rule, 10 days, topped up daily", (-8, 4), "right"),
         "Recommended": ("Recommended", (-8, -3), "right"),
         "Recommended, lower service targets": ("Recommended, lower targets", (-8, -7), "right"),
-        "Recommended, same stock value as current": ("Recommended, same stock", (8, -2), "left"),
+        "Recommended, same stock value as current": ("Recommended, same stock", (8, 0), "left"),
         "Recommended, lower service targets, same stock value as current":
             ("Recommended, lower targets, same stock", (8, -3), "left"),
     }
