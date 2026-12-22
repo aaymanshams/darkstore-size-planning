@@ -1,0 +1,7 @@
+route,abc,sizes_below_rop,units_to_order,order_value_rs
+outlet,A,280,870,1020920.0
+outlet,B,191,302,310778.0
+outlet,C,69,120,118950.0
+warehouse,A,399,1390,1117190.0
+warehouse,B,240,403,279518.0
+warehouse,C,120,173,91988.0
