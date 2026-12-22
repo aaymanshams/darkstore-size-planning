@@ -17,6 +17,7 @@ class World:
     true_curve: np.ndarray    # styles x sizes
     units: list               # per day: sku, rank within sku, return lag (-1 = kept), sellable, two outlet draws
     lead: np.ndarray          # days x styles, lead time if ordered that day
+    expected: np.ndarray      # days x styles x sizes, average demand before random noise
     seed: int
 
 
@@ -59,8 +60,9 @@ def make_world(cfg, seed):
 
     base = rng.lognormal(0, cfg.popularity_sigma, n)
     lift = np.array([CATEGORIES[names[c]][3] for c in cat])
-    rate = base * life * promo * festive(dates, lift) * np.array(DOW)[dates.dayofweek][:, None]
+    rate = base * life * promo * festive(dates, lift) * np.array(DOW)[dates.day_of_week][:, None]
     rate *= cfg.units_per_day / rate[:HISTORY_DAYS].sum(axis=1).mean()
+    smooth = rate.copy()
     rate *= rng.gamma(cfg.day_noise_shape, 1 / cfg.day_noise_shape, rate.shape)
 
     curve = np.array([rng.dirichlet(np.array(CATEGORIES[names[c]][4]) * cfg.size_concentration) for c in cat])
@@ -90,4 +92,4 @@ def make_world(cfg, seed):
     for r, (vals, p) in LEAD.items():
         mask = route == r
         lead[:, mask] = rng.choice(vals, (DAYS, mask.sum()), p=p)
-    return World(styles, dates, demand, curve, units, lead, seed)
+    return World(styles, dates, demand, curve, units, lead, smooth[:, :, None] * curve[None], seed)

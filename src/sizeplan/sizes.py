@@ -44,3 +44,14 @@ def category_mix(styles, est, demand, first, last):
 
 
 
+
+
+def whole_pack(share, units=12):
+    """Turn a size mix into a pack of whole units with at least one of each size."""
+    want = np.asarray(share, float) / np.sum(share) * units
+    pack = np.maximum(np.floor(want), 1).astype(int)
+    while pack.sum() < units:
+        pack[np.argmax(want - pack)] += 1
+    while pack.sum() > units:
+        pack[np.argmax(np.where(pack > 1, pack - want, -np.inf))] -= 1
+    return pack
