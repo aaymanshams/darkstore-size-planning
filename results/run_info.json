@@ -1,0 +1,58 @@
+{
+ "command": "python scripts/run_all.py",
+ "tuning_seeds": [
+  7,
+  42
+ ],
+ "reporting_seeds": "101-120",
+ "workbook_seed": 101,
+ "python": "3.13.9",
+ "config": {
+  "styles": 400,
+  "brands": 16,
+  "partner_brand_share": 0.5,
+  "units_per_day": 400.0,
+  "popularity_sigma": 1.0,
+  "size_concentration": 40.0,
+  "day_noise_shape": 4.0,
+  "capacity": 6000,
+  "instant_return_share": 0.6,
+  "sellable_share": 0.95,
+  "processing_days": 3,
+  "outlet_has_size": 0.75,
+  "customer_waits": 0.7,
+  "target_days": 14.0,
+  "sales_window": 28,
+  "service": [
+   [
+    "A",
+    0.95
+   ],
+   [
+    "B",
+    0.9
+   ],
+   [
+    "C",
+    0.8
+   ]
+  ],
+  "cover_days": [
+   [
+    "A",
+    3.0
+   ],
+   [
+    "B",
+    4.0
+   ],
+   [
+    "C",
+    5.0
+   ]
+  ],
+  "review_days": 1.0,
+  "plan_to": 0.9,
+  "size_prior": 20.0
+ }
+}

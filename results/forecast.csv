@@ -1,0 +1,11 @@
+method,level,wape_size_week,wape_style_week,mape_style_week,bias_pct
+naive,by size,75.034,42.966,63.641,-7.134
+naive,style x size mix,67.277,42.966,63.641,-7.134
+moving average,by size,64.448,35.568,49.541,-7.565
+moving average,style x size mix,63.751,35.779,50.018,-7.333
+ema,by size,64.239,35.346,49.754,-6.346
+ema,style x size mix,63.704,35.483,50.105,-6.12
+holt-winters,by size,64.418,35.536,49.671,-7.253
+holt-winters,style x size mix,63.638,35.593,49.836,-7.216
+picked per segment,either,63.682,35.92,51.021,-7.383
+true average (best possible),either,60.051,30.466,46.141,-0.292
